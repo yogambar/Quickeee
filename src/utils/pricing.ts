@@ -1,4 +1,5 @@
-import type { CartLine, Pricing } from "../types/shop"
+import type { CartLine, Coupon, Pricing } from '../types/shop'
+import { couponDiscount } from './coupons'
 
 const rupee = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -24,20 +25,21 @@ export function deliveryFee(subtotal: number) {
   return subtotal > 0 && subtotal < FREE_DELIVERY_MINIMUM ? DELIVERY_FEE : 0
 }
 
-export function calculatePricing(items: CartLine[]): Pricing {
+export function calculatePricing(items: CartLine[], day: string, coupon?: Coupon): Pricing {
   const mrp = items.reduce((total, item) => total + item.product.mrp * item.quantity, 0)
   const subtotal = cartSubtotal(items)
   const productDiscount = Math.max(0, mrp - subtotal)
   const delivery = deliveryFee(subtotal)
+  const discount = couponDiscount(coupon, subtotal, day)
 
   return {
     mrp,
     subtotal,
     productDiscount,
-    couponDiscount: 0,
+    couponDiscount: discount,
     delivery,
     amountToFreeDelivery: subtotal > 0 ? Math.max(0, FREE_DELIVERY_MINIMUM - subtotal) : 0,
-    savings: productDiscount,
-    payable: subtotal + delivery,
+    savings: productDiscount + discount,
+    payable: subtotal - discount + delivery,
   }
 }

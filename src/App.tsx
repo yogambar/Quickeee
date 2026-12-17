@@ -7,6 +7,9 @@ import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 const Catalog = lazy(() => import('./pages/Catalog'))
 const Bag = lazy(() => import('./pages/Bag'))
+const Coupons = lazy(() => import('./pages/Coupons'))
+
+const pageTitles: Record<string, string> = { '/bag': 'Your Bag', '/coupons': 'Coupons' }
 
 function CatalogSkeleton() {
   return (
@@ -25,7 +28,7 @@ export default function App() {
   const previousPath = useRef(pathname)
 
   useEffect(() => {
-    document.title = pathname === '/' ? 'SOLE DISTRICT | Sneaker Store' : 'Your Bag | SOLE DISTRICT'
+    document.title = pageTitles[pathname.replace(/\/$/, '')] ? `${pageTitles[pathname.replace(/\/$/, '')]} | SOLE DISTRICT` : 'SOLE DISTRICT | Sneaker Store'
     if (previousPath.current !== pathname) {
       window.scrollTo(0, 0)
       main.current?.focus({ preventScroll: true })
@@ -42,6 +45,9 @@ export default function App() {
             <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" width="32" height="32" />
             SOLE<span>DISTRICT</span>
           </Link>
+          <nav aria-label="Store" className="header-nav">
+            <Link to="/">Sneakers</Link><Link to="/coupons">Offers</Link>
+          </nav>
           <Link to="/bag" className="bag-link" aria-label={`Shopping bag, ${count} items`}><ShoppingBag size={20} /> Bag <span>{count}</span></Link>
         </div>
       </header>
@@ -50,6 +56,7 @@ export default function App() {
           <Routes>
             <Route index element={<Catalog add={(productId, size) => dispatch({ type: 'cart/add', productId, size })} />} />
             <Route path="bag" element={<Bag />} />
+            <Route path="coupons" element={<Coupons />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

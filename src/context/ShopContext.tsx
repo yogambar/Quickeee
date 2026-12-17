@@ -1,4 +1,6 @@
 import { createContext, useEffect, useMemo, useReducer, type Dispatch, type ReactNode } from 'react'
+import { findCoupon } from '../data/offers'
+import { indiaDay } from '../utils/dates'
 import type { CartLine, Pricing } from '../types/shop'
 import { calculatePricing } from '../utils/pricing'
 import { cartLines, hydrateShop, initialState, shopReducer, STORAGE_KEY, type ShopAction, type ShopState } from './shopState'
@@ -15,26 +17,36 @@ export const ShopContext = createContext<ShopContextValue | null>(null)
 
 function readStorage() {
   try {
-    return hydrateShop(localStorage.getItem(STORAGE_KEY))
+    return hydrateShop(localStorage.getItem(STORAGE_KEY), indiaDay())
   } catch {
-    return initialState
+    return initialState(indiaDay())
   }
 }
 
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(shopReducer, undefined, readStorage)
-  const { items } = state
+  const { items, couponCode, day } = state
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ items }))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ items, couponCode }))
     } catch {
       // Shopping remains available when storage is blocked or full.
     }
-  }, [items])
+  }, [items, couponCode])
+
+  useEffect(() => {
+    const syncDay = () => dispatch({ type: 'date/sync', day: indiaDay() })
+    window.addEventListener('focus', syncDay)
+    const timer = window.setInterval(syncDay, 60_000)
+    return () => {
+      window.removeEventListener('focus', syncDay)
+      window.clearInterval(timer)
+    }
+  }, [])
 
   const lines = useMemo(() => cartLines(items), [items])
-  const pricing = useMemo(() => calculatePricing(lines), [lines])
+  const pricing = useMemo(() => calculatePricing(lines, day, findCoupon(couponCode)), [lines, day, couponCode])
   const count = useMemo(() => items.reduce((total, item) => total + item.quantity, 0), [items])
   const value = useMemo(() => ({ state, dispatch, lines, pricing, count }), [state, lines, pricing, count])
 

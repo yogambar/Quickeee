@@ -1,4 +1,7 @@
 import { productById } from '../data/catalogue'
+import { findCoupon } from '../data/offers'
+import { couponEligibility } from '../utils/coupons'
+import { cartSubtotal } from '../utils/pricing'
 import type { CartItem, CartLine } from '../types/shop'
 
 export const MAX_QUANTITY = 99
@@ -6,15 +9,22 @@ export const STORAGE_KEY = 'sole-district.shop.v1'
 
 export interface ShopState {
   items: CartItem[]
+  couponCode: string | null
+  day: string
 }
 
-export const initialState: ShopState = { items: [] }
+export const initialState = (day: string): ShopState => ({ items: [], couponCode: null, day })
 
-export type ShopAction =
+type CartAction =
   | { type: 'cart/add'; productId: string; size: number; quantity?: number }
   | { type: 'cart/quantity'; item: CartItem; quantity: number }
   | { type: 'cart/remove'; item: CartItem }
   | { type: 'cart/size'; item: CartItem; size: number }
+
+export type ShopAction = CartAction
+  | { type: 'coupon/apply'; code: string }
+  | { type: 'coupon/remove' }
+  | { type: 'date/sync'; day: string }
 
 export const itemKey = ({ productId, size }: CartItem) => `${productId}:${size}`
 
@@ -42,7 +52,7 @@ export function cartLines(items: CartItem[]): CartLine[] {
   })
 }
 
-export function shopReducer(state: ShopState, action: ShopAction): ShopState {
+function updateCart(state: ShopState, action: CartAction): ShopState {
   if (action.type === 'cart/add') {
     const { productId, size, quantity = 1 } = action
     if (!hasSize(productId, size) || !validQuantity(quantity)) return state
@@ -69,10 +79,33 @@ export function shopReducer(state: ShopState, action: ShopAction): ShopState {
   }
 }
 
-export function hydrateShop(raw: string | null): ShopState {
+function removeIneligibleCoupon(state: ShopState): ShopState {
+  if (!state.couponCode) return state
+  const coupon = findCoupon(state.couponCode)
+  return coupon && couponEligibility(coupon, cartSubtotal(cartLines(state.items)), state.day).eligible
+    ? state : { ...state, couponCode: null }
+}
+
+export function shopReducer(state: ShopState, action: ShopAction): ShopState {
+  switch (action.type) {
+    case 'coupon/apply': {
+      const coupon = findCoupon(action.code)
+      if (!coupon || !couponEligibility(coupon, cartSubtotal(cartLines(state.items)), state.day).eligible) return state
+      return { ...state, couponCode: coupon.code }
+    }
+    case 'coupon/remove':
+      return state.couponCode ? { ...state, couponCode: null } : state
+    case 'date/sync':
+      return action.day === state.day ? state : removeIneligibleCoupon({ ...state, day: action.day })
+    default:
+      return removeIneligibleCoupon(updateCart(state, action))
+  }
+}
+
+export function hydrateShop(raw: string | null, day: string): ShopState {
   try {
     const saved: unknown = JSON.parse(raw ?? 'null')
-    if (!saved || typeof saved !== 'object' || !('items' in saved) || !Array.isArray(saved.items)) return initialState
+    if (!saved || typeof saved !== 'object' || !('items' in saved) || !Array.isArray(saved.items)) return initialState(day)
 
     const items = saved.items.reduce<CartItem[]>((result, item: unknown) => {
       if (!item || typeof item !== 'object' || !('productId' in item) || !('size' in item) || !('quantity' in item)) return result
@@ -81,8 +114,9 @@ export function hydrateShop(raw: string | null): ShopState {
       if (!hasSize(productId, size) || !validQuantity(quantity)) return result
       return addItem(result, { productId, size, quantity })
     }, [])
-    return { items }
+    const couponCode = 'couponCode' in saved && typeof saved.couponCode === 'string' ? findCoupon(saved.couponCode)?.code ?? null : null
+    return removeIneligibleCoupon({ items, couponCode, day })
   } catch {
-    return initialState
+    return initialState(day)
   }
 }

@@ -32,3 +32,14 @@ export interface Pricing {
   savings: number
   payable: number
 }
+
+interface CouponTerms {
+  code: string
+  title: string
+  description: string
+  minimum: number
+  expires: string
+  value: number
+}
+
+export type Coupon = CouponTerms & ({ type: 'flat' } | { type: 'percent'; cap: number })

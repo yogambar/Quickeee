@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react'
+import { ArrowRight, Minus, Plus, ShoppingBag, TicketPercent, Trash2, Truck, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { findCoupon } from '../data/offers'
 import { itemKey, MAX_QUANTITY } from '../context/shopState'
 import { useShop } from '../hooks/useShop'
 import type { CartLine } from '../types/shop'
@@ -12,7 +13,8 @@ import { ProductImage } from '../components/ProductImage'
 import { SizeDialog } from '../components/SizeDialog'
 
 export default function Bag() {
-  const { dispatch, lines, pricing, count } = useShop()
+  const { state, dispatch, lines, pricing, count } = useShop()
+  const applied = findCoupon(state.couponCode)
   const [editing, setEditing] = useState<CartLine>()
   const [notice, setNotice] = useState('')
 
@@ -61,6 +63,17 @@ export default function Bag() {
             </ul>
           </section>
           <aside className="shopping-aside" aria-label="Bag totals">
+            <div className="bag-coupon">
+              <TicketPercent size={20} aria-hidden="true" />
+              {applied ? (
+                <><div><strong>{applied.code} applied</strong><p>You saved {money(pricing.couponDiscount)}</p></div>
+                <button className="link-button" onClick={() => dispatch({ type: 'coupon/remove' })}>Remove</button>
+                <Link className="link-button" to="/coupons">Change</Link></>
+              ) : (
+                <><div><strong>Coupons</strong><p>Find the best deal for your bag.</p></div>
+                <Link className="link-button" to="/coupons">View offers <ArrowRight size={15} /></Link></>
+              )}
+            </div>
             <PriceSummary pricing={pricing} count={count} />
           </aside>
         </div>

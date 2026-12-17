@@ -1,0 +1,8 @@
+[
+  { "code": "WELCOME200", "title": "First steps", "description": "Take ₹200 off your sneaker order of ₹1,499 or more.", "minimum": 1499, "expires": "2027-12-31", "type": "flat", "value": 200 },
+  { "code": "SOLE15", "title": "The District deal", "description": "Save 15% on orders of ₹999 or more, up to ₹300.", "minimum": 999, "expires": "2027-12-31", "type": "percent", "value": 15, "cap": 300 },
+  { "code": "STREET500", "title": "Street upgrade", "description": "Save ₹500 when you spend ₹3,999 or more.", "minimum": 3999, "expires": "2027-11-30", "type": "flat", "value": 500 },
+  { "code": "EXTRA10", "title": "A little extra", "description": "Take 10% off orders of ₹799 or more, up to ₹200.", "minimum": 799, "expires": "2027-10-31", "type": "percent", "value": 10, "cap": 200 },
+  { "code": "KICKS100", "title": "Everyday kicks", "description": "Save ₹100 on orders of ₹599 or more.", "minimum": 599, "expires": "2027-12-31", "type": "flat", "value": 100 },
+  { "code": "AFTERHOURS", "title": "After hours", "description": "Take ₹350 off orders of ₹1,999 or more.", "minimum": 1999, "expires": "2025-12-31", "type": "flat", "value": 350 }
+]

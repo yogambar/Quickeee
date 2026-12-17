@@ -54,3 +54,7 @@ h1 { font-size: clamp(3.4rem, 8vw, 6.5rem); letter-spacing: -.02em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+.header-nav { display: none; align-items: center; gap: 2rem; }
+.header-nav a { min-height: 44px; display: inline-flex; align-items: center; font-size: .84rem; font-weight: 750; }
+.header-nav a:hover { text-decoration: underline; text-underline-offset: .28em; }
+@media (min-width: 640px) { .header-nav { display: flex; } }
