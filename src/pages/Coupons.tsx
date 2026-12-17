@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowRight, Tag, TicketPercent } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
 import { coupons, findCoupon } from '../data/offers'
 import { useShop } from '../hooks/useShop'
@@ -71,6 +71,8 @@ export default function Coupons() {
     return <CouponCard key={coupon.code} coupon={coupon} subtotal={subtotal} day={day} best={coupon === available[0]}
       applied={coupon.code === state.couponCode} onApply={() => apply(coupon)} />
   }
+
+  if (state.orderPending) return <Navigate to="/success" replace />
 
   return (
     <div className="site-width page-section">

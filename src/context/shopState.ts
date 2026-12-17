@@ -3,8 +3,9 @@ import { savedAddresses } from '../data/checkout'
 import { addressErrors } from '../utils/address'
 import { findCoupon } from '../data/offers'
 import { couponEligibility } from '../utils/coupons'
-import { cartSubtotal } from '../utils/pricing'
-import type { Address, CartItem, CartLine } from '../types/shop'
+import { createOrder, readOrder } from '../utils/orders'
+import { calculatePricing, cartSubtotal } from '../utils/pricing'
+import type { Address, CartItem, CartLine, OrderSnapshot, PaymentReceipt } from '../types/shop'
 
 export const MAX_QUANTITY = 99
 export const STORAGE_KEY = 'sole-district.shop.v1'
@@ -15,10 +16,12 @@ export interface ShopState {
   day: string
   addresses: Address[]
   addressId: string
+  order: OrderSnapshot | null
+  orderPending: boolean
 }
 
 export const initialState = (day: string): ShopState => ({
-  items: [], couponCode: null, day, addresses: savedAddresses, addressId: savedAddresses[0].id,
+  items: [], couponCode: null, day, addresses: savedAddresses, addressId: savedAddresses[0].id, order: null, orderPending: false,
 })
 
 type CartAction =
@@ -33,6 +36,8 @@ export type ShopAction = CartAction
   | { type: 'date/sync'; day: string }
   | { type: 'address/select'; id: string }
   | { type: 'address/add'; address: Address }
+  | { type: 'order/complete'; receipt: PaymentReceipt; id: string; placedAt: string }
+  | { type: 'order/continue' }
 
 export const itemKey = ({ productId, size }: CartItem) => `${productId}:${size}`
 
@@ -97,12 +102,13 @@ function removeIneligibleCoupon(state: ShopState): ShopState {
 export function shopReducer(state: ShopState, action: ShopAction): ShopState {
   switch (action.type) {
     case 'coupon/apply': {
+      if (state.orderPending) return state
       const coupon = findCoupon(action.code)
       if (!coupon || !couponEligibility(coupon, cartSubtotal(cartLines(state.items)), state.day).eligible) return state
       return { ...state, couponCode: coupon.code }
     }
     case 'coupon/remove':
-      return state.couponCode ? { ...state, couponCode: null } : state
+      return !state.orderPending && state.couponCode ? { ...state, couponCode: null } : state
     case 'address/select':
       return state.addresses.some(({ id }) => id === action.id) ? { ...state, addressId: action.id } : state
     case 'address/add':
@@ -110,8 +116,25 @@ export function shopReducer(state: ShopState, action: ShopAction): ShopState {
       return { ...state, addresses: [...state.addresses, action.address], addressId: action.address.id }
     case 'date/sync':
       return action.day === state.day ? state : removeIneligibleCoupon({ ...state, day: action.day })
+    case 'order/complete': {
+      if (state.orderPending || !state.items.length) return state
+      const lines = cartLines(state.items)
+      const pricing = calculatePricing(lines, state.day, findCoupon(state.couponCode))
+      return {
+        ...state,
+        order: createOrder(action.id, action.placedAt, lines, pricing, action.receipt),
+        orderPending: true,
+      }
+    }
+    case 'order/continue':
+      return state.orderPending ? { ...state, items: [], couponCode: null, orderPending: false } : state
+    case 'cart/add': {
+      if (state.orderPending && !hasSize(action.productId, action.size)) return state
+      const current = state.orderPending ? { ...state, items: [], couponCode: null, orderPending: false } : state
+      return removeIneligibleCoupon(updateCart(current, action))
+    }
     default:
-      return removeIneligibleCoupon(updateCart(state, action))
+      return state.orderPending ? state : removeIneligibleCoupon(updateCart(state, action))
   }
 }
 
@@ -128,7 +151,9 @@ export function hydrateShop(raw: string | null, day: string): ShopState {
       return addItem(result, { productId, size, quantity })
     }, [])
     const couponCode = 'couponCode' in saved && typeof saved.couponCode === 'string' ? findCoupon(saved.couponCode)?.code ?? null : null
-    return removeIneligibleCoupon({ ...initialState(day), items, couponCode })
+    const order = 'order' in saved ? readOrder(saved.order) : null
+    const orderPending = !!order && 'orderPending' in saved && saved.orderPending === true
+    return removeIneligibleCoupon({ ...initialState(day), items, couponCode, order, orderPending })
   } catch {
     return initialState(day)
   }

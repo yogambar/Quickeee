@@ -69,3 +69,12 @@ export interface PaymentReceipt {
   method: Payment['method']
   label: string
 }
+
+export interface OrderSnapshot {
+  id: string
+  placedAt: string
+  deliveryDate: string
+  items: CartLine[]
+  pricing: Pricing
+  payment: PaymentReceipt
+}

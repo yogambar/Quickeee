@@ -9,8 +9,9 @@ const Catalog = lazy(() => import('./pages/Catalog'))
 const Bag = lazy(() => import('./pages/Bag'))
 const Coupons = lazy(() => import('./pages/Coupons'))
 const Checkout = lazy(() => import('./pages/Checkout'))
+const Success = lazy(() => import('./pages/Success'))
 
-const pageTitles: Record<string, string> = { '/bag': 'Your Bag', '/coupons': 'Coupons', '/checkout': 'Checkout' }
+const pageTitles: Record<string, string> = { '/bag': 'Your Bag', '/coupons': 'Coupons', '/checkout': 'Checkout', '/success': 'Order Confirmed' }
 
 function CatalogSkeleton() {
   return (
@@ -59,6 +60,7 @@ export default function App() {
             <Route path="bag" element={<Bag />} />
             <Route path="coupons" element={<Coupons />} />
             <Route path="checkout" element={<Checkout />} />
+            <Route path="success" element={<Success />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

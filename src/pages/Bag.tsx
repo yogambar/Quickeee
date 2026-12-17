@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, Minus, Plus, ShoppingBag, TicketPercent, Trash2, Truck, X } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { findCoupon } from '../data/offers'
 import { itemKey, MAX_QUANTITY } from '../context/shopState'
 import { useShop } from '../hooks/useShop'
@@ -17,6 +17,8 @@ export default function Bag() {
   const applied = findCoupon(state.couponCode)
   const [editing, setEditing] = useState<CartLine>()
   const [notice, setNotice] = useState('')
+
+  if (state.orderPending) return <Navigate to="/success" replace />
 
   return (
     <div className="site-width page-section">

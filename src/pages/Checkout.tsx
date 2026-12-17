@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, LoaderCircle, LockKeyhole, ShieldCheck } from 'lucide-react'
-import { Navigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { AddressEditor } from '../components/AddressEditor'
 import { PageHeader } from '../components/PageHeader'
 import { PaymentForm } from '../components/PaymentForm'
 import { PriceSummary } from '../components/PriceSummary'
 import { useShop } from '../hooks/useShop'
-import type { Payment, PaymentReceipt } from '../types/shop'
+import type { Payment } from '../types/shop'
 import { addressErrors } from '../utils/address'
 import { paymentReceipt, shouldFailPayment, validatePayment } from '../utils/payment'
 import { money } from '../utils/pricing'
@@ -21,8 +21,9 @@ function initialPayment(method: Payment['method']): Payment {
   }
 }
 
-export default function Checkout({ onComplete }: { onComplete?: (receipt: PaymentReceipt) => void }) {
-  const { state, count, pricing } = useShop()
+export default function Checkout() {
+  const { state, count, pricing, dispatch } = useShop()
+  const navigate = useNavigate()
   const [payment, setPayment] = useState<Payment>(() => initialPayment('upi'))
   const [processing, setProcessing] = useState(false)
   const [error, setError] = useState('')
@@ -56,10 +57,17 @@ export default function Checkout({ onComplete }: { onComplete?: (receipt: Paymen
       }
       setPaid(true)
       setPayment(initialPayment(payment.method))
-      onComplete?.(receipt)
+      dispatch({
+        type: 'order/complete',
+        id: 'SD-' + crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase(),
+        placedAt: new Date().toISOString(),
+        receipt,
+      })
+      navigate('/success', { replace: true })
     }, 1300)
   }
 
+  if (state.orderPending) return <Navigate to="/success" replace />
   if (!count || !address) return <Navigate to="/bag" replace />
 
   return (

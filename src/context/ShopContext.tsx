@@ -25,15 +25,15 @@ function readStorage() {
 
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(shopReducer, undefined, readStorage)
-  const { items, couponCode, day } = state
+  const { items, couponCode, day, order, orderPending } = state
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ items, couponCode }))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ items, couponCode, order, orderPending }))
     } catch {
       // Shopping remains available when storage is blocked or full.
     }
-  }, [items, couponCode])
+  }, [items, couponCode, order, orderPending])
 
   useEffect(() => {
     const syncDay = () => dispatch({ type: 'date/sync', day: indiaDay() })

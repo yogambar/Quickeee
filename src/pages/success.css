@@ -1,0 +1,29 @@
+.success-page { max-width: 1010px; }
+.success-banner { background: var(--color-ink); color: #fffefa; border-top: 5px solid var(--color-lime); padding: 1.4rem .75rem; display: grid; justify-items: center; text-align: center; gap: .6rem; }
+.success-icon { width: 69px; height: 69px; display: grid; place-items: center; background: var(--color-lime); color: var(--color-ink); border-radius: 50%; }
+.success-banner h1 { font-size: clamp(2.8rem, 8vw, 6.4rem); }
+.success-banner h1 span { color: var(--color-lime); }
+.success-banner > p { font-size: .83rem; color: #eeeee3; }
+.success-banner .order-id { font-size: .76rem; font-weight: 800; letter-spacing: .085em; padding: .3rem .55rem; border: 1px solid #727863; margin-top: .15rem; }
+.order-id span { text-transform: uppercase; color: var(--color-lime); margin-right: .28rem; }
+.success-grid { margin-top: .75rem; display: grid; gap: .75rem; align-items: start; }
+.success-items, .success-details { padding: .9rem; background: #fffefa; border: 1px solid var(--color-line); min-width: 0; }
+.success-details dl { display: grid; gap: .5rem; padding-top: .2rem; }
+.success-details dl div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; font-size: .8rem; }
+.success-details dt { color: var(--color-muted); }
+.success-details dd { text-align: right; font-weight: 750; }
+.success-details dd.order-paid { font-size: 1.24rem; }
+.order-delivery { margin-top: .8rem; padding: .55rem; background: #e9edde; display: flex; align-items: center; gap: .5rem; }
+.order-delivery p { color: #45463f; font-size: .7rem; }
+.order-delivery strong { font-size: .85rem; }
+.success-items li { display: grid; grid-template-columns: 55px minmax(0,1fr) auto; align-items: center; gap: .55rem; padding: .5rem 0; border-top: 1px solid var(--color-line); }
+.success-items li .eyebrow { font-size: .56rem; }
+.success-items li h3 { font-size: .9rem; font-weight: 850; }
+.success-items li > strong { font-size: .77rem; }
+.order-variant { color: var(--color-muted); font-size: .74rem; }
+.success-items .button { margin-top: .45rem; }
+@media (min-width: 680px) {
+  .success-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .success-banner { padding: 1.85rem; }
+  .success-items, .success-details { padding: 1.1rem; }
+}
