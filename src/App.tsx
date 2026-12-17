@@ -3,6 +3,8 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import './components/components.css'
 import './components/shopping.css'
 import { useShop } from './hooks/useShop'
+import { MAX_QUANTITY } from './context/shopState'
+import { StoreErrorBoundary } from './components/StoreErrorBoundary'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 const Catalog = lazy(() => import('./pages/Catalog'))
@@ -13,30 +15,38 @@ const Success = lazy(() => import('./pages/Success'))
 
 const pageTitles: Record<string, string> = { '/bag': 'Your Bag', '/coupons': 'Coupons', '/checkout': 'Checkout', '/success': 'Order Confirmed' }
 
-function CatalogSkeleton() {
+function RouteSkeleton({ listing }: { listing: boolean }) {
   return (
     <div className="site-width page-section" role="status">
-      <span className="sr-only">Loading sneakers</span>
-      <div className="skeleton skeleton-hero" aria-hidden="true" />
-      <div className="catalog-grid" aria-hidden="true">{Array.from({ length: 4 }, (_, i) => <div className="skeleton skeleton-card" key={i} />)}</div>
+      <span className="sr-only">{listing ? 'Loading sneakers' : 'Loading page'}</span>
+      <div className={`skeleton ${listing ? 'skeleton-hero' : 'skeleton-page'}`} aria-hidden="true" />
+      {listing && <div className="skeleton-grid" aria-hidden="true">{Array.from({ length: 4 }, (_, i) => <div className="skeleton skeleton-card" key={i} />)}</div>}
     </div>
   )
 }
 
 export default function App() {
-  const { count, dispatch } = useShop()
+  const { count, dispatch, state } = useShop()
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
   const previousPath = useRef(pathname)
 
   useEffect(() => {
-    document.title = pageTitles[pathname.replace(/\/$/, '')] ? `${pageTitles[pathname.replace(/\/$/, '')]} | SOLE DISTRICT` : 'SOLE DISTRICT | Sneaker Store'
+    const title = pageTitles[pathname.replace(/\/$/, '')]
+    document.title = title ? `${title} | SOLE DISTRICT` : 'SOLE DISTRICT | Sneaker Store'
     if (previousPath.current !== pathname) {
       window.scrollTo(0, 0)
       main.current?.focus({ preventScroll: true })
       previousPath.current = pathname
     }
   }, [pathname])
+  function add(productId: string, size: number) {
+    const existing = state.items.find((item) => item.productId === productId && item.size === size)
+    if (!state.orderPending && existing && existing.quantity >= MAX_QUANTITY) return false
+    dispatch({ type: 'cart/add', productId, size })
+    return true
+  }
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -50,13 +60,14 @@ export default function App() {
           <nav aria-label="Store" className="header-nav">
             <Link to="/">Sneakers</Link><Link to="/coupons">Offers</Link>
           </nav>
-          <Link to="/bag" className="bag-link" aria-label={`Shopping bag, ${count} items`}><ShoppingBag size={20} /> Bag <span>{count}</span></Link>
+          <Link to="/bag" className="bag-link" aria-label={`Shopping bag, ${count} ${count === 1 ? 'item' : 'items'}`}><ShoppingBag size={20} /> Bag <span>{count}</span></Link>
         </div>
       </header>
       <main id="main" ref={main} tabIndex={-1}>
-        <Suspense fallback={<CatalogSkeleton />}>
+        <StoreErrorBoundary key={pathname}>
+        <Suspense fallback={<RouteSkeleton listing={pathname === '/'} />}>
           <Routes>
-            <Route index element={<Catalog add={(productId, size) => dispatch({ type: 'cart/add', productId, size })} />} />
+            <Route index element={<Catalog add={add} />} />
             <Route path="bag" element={<Bag />} />
             <Route path="coupons" element={<Coupons />} />
             <Route path="checkout" element={<Checkout />} />
@@ -64,6 +75,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
+        </StoreErrorBoundary>
       </main>
       <footer className="site-footer"><div className="site-width footer-inner"><strong>SOLE DISTRICT</strong><p>Made with ❤️ by Yogambar Singh</p></div></footer>
     </>

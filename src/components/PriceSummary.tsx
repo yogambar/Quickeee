@@ -2,11 +2,11 @@ import { TrendingDown } from 'lucide-react'
 import type { Pricing } from '../types/shop'
 import { money } from '../utils/pricing'
 
-export function PriceSummary({ pricing, count }: { pricing: Pricing; count: number }) {
+export function PriceSummary({ pricing, count, heading = 'summary-heading' }: { pricing: Pricing; count: number; heading?: string }) {
   return (
-    <section className="price-summary" aria-labelledby="summary-heading">
+    <section className="price-summary" aria-labelledby={heading}>
       <div className="summary-heading">
-        <h2 id="summary-heading">Order summary</h2>
+        <h2 id={heading}>Order summary</h2>
         <span>{count} {count === 1 ? 'item' : 'items'}</span>
       </div>
       <dl>

@@ -53,3 +53,14 @@
   .checkout-aside .payment-error { position: fixed; left: 1rem; right: 1rem; bottom: calc(var(--footer-height, 0px) + 64px); z-index: 2; }
 }
 @media (min-width: 1100px) { .method-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+.mobile-summary { display: none; }
+@media (max-width: 899px) {
+  .checkout-desktop-summary { display: none; }
+  .mobile-summary { display: block; min-width: 0; }
+  .mobile-total { cursor: pointer; list-style: none; min-height: 44px; align-content: center; padding-inline: .1rem; }
+  .mobile-total::-webkit-details-marker { display: none; }
+  .mobile-total span { display: flex; align-items: center; gap: .25rem; }
+  .mobile-summary[open] .mobile-total svg { transform: rotate(180deg); }
+  .mobile-summary-panel { position: absolute; bottom: 100%; left: 0; right: 0; padding: .65rem max(1rem,env(safe-area-inset-right)) .65rem max(1rem,env(safe-area-inset-left)); background: var(--color-paper); border-top: 1px solid #a9aa9c; max-height: 65dvh; overflow-y: auto; }
+  .checkout-aside .payment-error { z-index: 3; }
+}

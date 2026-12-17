@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowRight, Plus, Search, SearchX, X } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { ProductImage } from '../components/ProductImage'
@@ -40,7 +40,7 @@ function CatalogCard({ product, onChoose }: { product: Product; onChoose: () => 
   )
 }
 
-export default function Catalog({ add }: { add: (id: string, size: number) => void }) {
+export default function Catalog({ add }: { add: (id: string, size: number) => boolean }) {
   const [filters, setFilters] = useState(initialFilters)
   const [sort, setSort] = useState<Sort>('featured')
   const [chosen, setChosen] = useState<Product>()
@@ -54,6 +54,12 @@ export default function Catalog({ add }: { add: (id: string, size: number) => vo
     (!filters.price || product.price <= Number(filters.price)),
   )
   if (sort !== 'featured') visible.sort(sorters[sort])
+
+  useEffect(() => {
+    if (!notice) return
+    const timer = window.setTimeout(() => setNotice(undefined), 4800)
+    return () => window.clearTimeout(timer)
+  }, [notice])
 
   function clear() {
     setFilters(initialFilters)
@@ -121,8 +127,11 @@ export default function Catalog({ add }: { add: (id: string, size: number) => vo
         )}
       </section>
       {chosen && <SizeDialog product={chosen} onClose={() => setChosen(undefined)} onSelect={(size) => {
-        add(chosen.id, size)
-        setNotice({ id: Date.now(), text: `${chosen.name} · UK ${size} added to your bag` })
+        const added = add(chosen.id, size)
+        setNotice({
+          id: Date.now(),
+          text: added ? `${chosen.name} · UK ${size} added to your bag` : 'This size has reached the 99-pair bag limit.',
+        })
         setChosen(undefined)
       }} />}
       {notice && <motion.div key={notice.id} className="toast" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>

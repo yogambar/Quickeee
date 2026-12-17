@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, LoaderCircle, LockKeyhole, ShieldCheck } from 'lucide-react'
+import { AlertCircle, ChevronUp, LoaderCircle, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { AddressEditor } from '../components/AddressEditor'
 import { PageHeader } from '../components/PageHeader'
@@ -84,10 +84,18 @@ export default function Checkout() {
             onChange={changePayment} payable={pricing.payable} errors={errors} disabled={processing || paid} />
         </div>
         <aside className="shopping-aside checkout-aside" aria-label="Checkout totals">
-          <PriceSummary pricing={pricing} count={count} />
+          <div className="checkout-desktop-summary"><PriceSummary pricing={pricing} count={count} /></div>
           {error && <p className="payment-error" role="alert"><AlertCircle size={17} aria-hidden="true" />{error}</p>}
           <div className="checkout-action">
-            <p className="mobile-total"><span>Amount payable</span><strong>{money(pricing.payable)}</strong></p>
+            <details className="mobile-summary">
+              <summary className="mobile-total">
+                <span>Amount payable <ChevronUp size={13} aria-hidden="true" /></span>
+                <strong>{money(pricing.payable)}</strong>
+              </summary>
+              <div className="mobile-summary-panel">
+                <PriceSummary pricing={pricing} count={count} heading="mobile-summary-heading" />
+              </div>
+            </details>
             <button type="button" className="button full pay-button" disabled={!valid || processing || paid} onClick={placeOrder}>
               {processing ? <><LoaderCircle size={17} className="spinner" aria-hidden="true" /> Processing…</> :
                 <><LockKeyhole size={16} aria-hidden="true" />{payment.method === 'cod' ? 'Place order' : 'Pay'} {money(pricing.payable)}</>}
