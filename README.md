@@ -105,7 +105,7 @@ A production iteration could add verified server-side inventory and prices, a fu
 
 ## Demo video
 
-[Watch the complete shopping flow (WebM)](docs/demo.webm). The walkthrough covers filtering, sizing, bag edits, coupons, delivery details, payment and confirmation.
+[Watch the complete shopping flow (79 seconds, WebM)](docs/demo.webm). The walkthrough covers filtering, sizing, bag edits, coupons, delivery details, payment and confirmation.
 
 ## Deployment
 

@@ -16,7 +16,7 @@ Source requirements were checked against the six-page assignment PDF and the imp
 | Accessibility | Semantic headings and forms, labeled controls, visible focus, native dialogs and focus restore, alt text, reduced motion and persistent author footer. |
 | Responsive and assets | Verified no horizontal overflow through the flow at 360px and 1440px. Photos bundled as local WebP assets, product photos lazy-loaded and missing image fallback checked. |
 | Repository and docs | Public GitHub repository, milestone commits, reproducible commands, design rationale and honest scope notes. |
-| Media | Five desktop and five phone screenshots, plus a full-flow WebM walkthrough. [Submission media](../README.md#screenshots) |
+| Media | Five desktop and five phone screenshots, plus a 79-second full-flow WebM walkthrough. [Submission media](../README.md#screenshots) |
 
 ## Verification
 
@@ -24,11 +24,12 @@ Source requirements were checked against the six-page assignment PDF and the imp
 - `npm run lint`, `npm run typecheck` and `npm run build` passed.
 - Headless Chrome completed the order flow at 360px and 1440px. The browser checks exercised refresh, exact price updates, changing and merging sizes, ineligible codes, mock decline, card and bank validation, address changes, COD and direct-route guards.
 - axe reported no WCAG A or AA violations on the five scanned views at each of the two widths. This checks the exercised states.
+- GitHub Pages returned HTTP 200 for all five public entry points. The complete desktop and phone shopping flows and browser edge-case checks also passed on the deployed site.
 
 ## Submit
 
 - [x] [Open public GitHub repository](https://github.com/yogambar/Quickeee)
-- [ ] Open the [live site](https://yogambar.github.io/Quickeee/) in a fresh browser before submission.
+- [x] Verify the [live site](https://yogambar.github.io/Quickeee/) in a fresh browser.
 - [x] Include both sets of screenshots and the demo recording from the repository README.
 - [x] Include the README and design decisions.
 - [ ] Reply to the original Quickeee message by **18 December at 10:00 AM IST** with the repository and live site links.
