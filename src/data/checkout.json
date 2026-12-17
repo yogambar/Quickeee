@@ -1,0 +1,12 @@
+{
+  "addresses": [
+    { "id": "home", "name": "Aarav Mehta", "mobile": "9876504321", "line1": "18, Cedar House, 2nd Main Road", "line2": "Indiranagar", "city": "Bengaluru", "state": "Karnataka", "pin": "560038" },
+    { "id": "work", "name": "Aarav Mehta", "mobile": "9876504321", "line1": "6, Studio Block, 5th Cross Road", "line2": "Koramangala", "city": "Bengaluru", "state": "Karnataka", "pin": "560095" }
+  ],
+  "banks": [
+    "State Bank of India", "HDFC Bank", "ICICI Bank", "Axis Bank",
+    "AU Small Finance Bank", "Bank of Baroda", "Canara Bank", "Federal Bank",
+    "IDBI Bank", "Indian Bank", "IndusInd Bank", "Kotak Mahindra Bank",
+    "Punjab National Bank", "Union Bank of India", "YES Bank"
+  ]
+}

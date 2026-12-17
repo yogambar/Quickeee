@@ -75,6 +75,7 @@ export default function Bag() {
               )}
             </div>
             <PriceSummary pricing={pricing} count={count} />
+            <Link className="button full" to="/checkout">Go to checkout <ArrowRight size={17} /></Link>
           </aside>
         </div>
       )}

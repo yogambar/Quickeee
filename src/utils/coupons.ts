@@ -1,5 +1,5 @@
 import type { Coupon } from '../types/shop'
-import { money } from './pricing'
+import { money } from './money'
 
 export type Eligibility =
   | { eligible: true }

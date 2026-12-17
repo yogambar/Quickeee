@@ -8,8 +8,9 @@ import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 const Catalog = lazy(() => import('./pages/Catalog'))
 const Bag = lazy(() => import('./pages/Bag'))
 const Coupons = lazy(() => import('./pages/Coupons'))
+const Checkout = lazy(() => import('./pages/Checkout'))
 
-const pageTitles: Record<string, string> = { '/bag': 'Your Bag', '/coupons': 'Coupons' }
+const pageTitles: Record<string, string> = { '/bag': 'Your Bag', '/coupons': 'Coupons', '/checkout': 'Checkout' }
 
 function CatalogSkeleton() {
   return (
@@ -57,6 +58,7 @@ export default function App() {
             <Route index element={<Catalog add={(productId, size) => dispatch({ type: 'cart/add', productId, size })} />} />
             <Route path="bag" element={<Bag />} />
             <Route path="coupons" element={<Coupons />} />
+            <Route path="checkout" element={<Checkout />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

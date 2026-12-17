@@ -1,8 +1,10 @@
 import { productById } from '../data/catalogue'
+import { savedAddresses } from '../data/checkout'
+import { addressErrors } from '../utils/address'
 import { findCoupon } from '../data/offers'
 import { couponEligibility } from '../utils/coupons'
 import { cartSubtotal } from '../utils/pricing'
-import type { CartItem, CartLine } from '../types/shop'
+import type { Address, CartItem, CartLine } from '../types/shop'
 
 export const MAX_QUANTITY = 99
 export const STORAGE_KEY = 'sole-district.shop.v1'
@@ -11,9 +13,13 @@ export interface ShopState {
   items: CartItem[]
   couponCode: string | null
   day: string
+  addresses: Address[]
+  addressId: string
 }
 
-export const initialState = (day: string): ShopState => ({ items: [], couponCode: null, day })
+export const initialState = (day: string): ShopState => ({
+  items: [], couponCode: null, day, addresses: savedAddresses, addressId: savedAddresses[0].id,
+})
 
 type CartAction =
   | { type: 'cart/add'; productId: string; size: number; quantity?: number }
@@ -25,6 +31,8 @@ export type ShopAction = CartAction
   | { type: 'coupon/apply'; code: string }
   | { type: 'coupon/remove' }
   | { type: 'date/sync'; day: string }
+  | { type: 'address/select'; id: string }
+  | { type: 'address/add'; address: Address }
 
 export const itemKey = ({ productId, size }: CartItem) => `${productId}:${size}`
 
@@ -95,6 +103,11 @@ export function shopReducer(state: ShopState, action: ShopAction): ShopState {
     }
     case 'coupon/remove':
       return state.couponCode ? { ...state, couponCode: null } : state
+    case 'address/select':
+      return state.addresses.some(({ id }) => id === action.id) ? { ...state, addressId: action.id } : state
+    case 'address/add':
+      if (Object.keys(addressErrors(action.address)).length) return state
+      return { ...state, addresses: [...state.addresses, action.address], addressId: action.address.id }
     case 'date/sync':
       return action.day === state.day ? state : removeIneligibleCoupon({ ...state, day: action.day })
     default:
@@ -115,7 +128,7 @@ export function hydrateShop(raw: string | null, day: string): ShopState {
       return addItem(result, { productId, size, quantity })
     }, [])
     const couponCode = 'couponCode' in saved && typeof saved.couponCode === 'string' ? findCoupon(saved.couponCode)?.code ?? null : null
-    return removeIneligibleCoupon({ items, couponCode, day })
+    return removeIneligibleCoupon({ ...initialState(day), items, couponCode })
   } catch {
     return initialState(day)
   }

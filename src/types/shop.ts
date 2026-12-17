@@ -43,3 +43,29 @@ interface CouponTerms {
 }
 
 export type Coupon = CouponTerms & ({ type: 'flat' } | { type: 'percent'; cap: number })
+
+export interface Address {
+  id: string
+  name: string
+  mobile: string
+  line1: string
+  line2: string
+  city: string
+  state: string
+  pin: string
+}
+
+export type AddressFields = Omit<Address, 'id'>
+
+export type UpiApp = 'Google Pay' | 'PhonePe' | 'Paytm'
+
+export type Payment =
+  | { method: 'upi'; app: UpiApp | null; upiId: string }
+  | { method: 'card'; number: string; name: string; expiry: string; cvv: string }
+  | { method: 'bank'; bank: string }
+  | { method: 'cod' }
+
+export interface PaymentReceipt {
+  method: Payment['method']
+  label: string
+}
