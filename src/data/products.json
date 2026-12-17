@@ -1,0 +1,14 @@
+[
+  { "id": "court-01", "brand": "Northcourt", "name": "Court 01", "category": "Court", "price": 3299, "mrp": 4499, "sizes": [5, 6, 7, 8, 9, 10, 11], "color": "Chalk / Gum", "image": "court-01.webp" },
+  { "id": "metro-2000", "brand": "Formline", "name": "Metro 2000", "category": "Lifestyle", "price": 4899, "mrp": 6499, "sizes": [6, 7, 8, 9, 10, 12], "color": "Silver / Fog", "image": "metro-2000.webp" },
+  { "id": "terrace-82", "brand": "Terrace Supply", "name": "Terrace 82", "category": "Lifestyle", "price": 2499, "mrp": 3599, "sizes": [5, 6, 8, 9, 10], "color": "Olive / Gum", "image": "terrace-82.webp" },
+  { "id": "night-runner", "brand": "Signal Works", "name": "Night Runner", "category": "Trail", "price": 5999, "mrp": 7999, "sizes": [6, 7, 8, 9, 10, 11, 12], "color": "Black / Volt", "image": "night-runner.webp" },
+  { "id": "block-85", "brand": "Northcourt", "name": "Block 85", "category": "Court", "price": 1799, "mrp": 3199, "sizes": [5, 6, 7, 8, 9], "color": "White / Oxblood", "image": "block-85.webp" },
+  { "id": "lowline", "brand": "Terrace Supply", "name": "Lowline Suede", "category": "Lifestyle", "price": 1299, "mrp": 1999, "sizes": [5, 6, 7, 8, 9, 10], "color": "Terracotta / Cream", "image": "lowline.webp" },
+  { "id": "high-street", "brand": "Kerb Standard", "name": "High Street", "category": "Skate", "price": 999, "mrp": 1899, "sizes": [6, 7, 8, 9, 10, 11], "color": "Navy / White", "image": "high-street.webp" },
+  { "id": "relay-96", "brand": "Formline", "name": "Relay 96", "category": "Running", "price": 4199, "mrp": 5499, "sizes": [6, 7, 8, 10, 11, 12], "color": "Cream / Navy", "image": "relay-96.webp" },
+  { "id": "deck-stack", "brand": "Kerb Standard", "name": "Deck Stack", "category": "Skate", "price": 799, "mrp": 1499, "sizes": [5, 6, 7, 8, 9], "color": "Lavender / Chalk", "image": "deck-stack.webp" },
+  { "id": "ridge-walk", "brand": "Signal Works", "name": "Ridge Walk", "category": "Trail", "price": 3499, "mrp": 4999, "sizes": [6, 7, 8, 9, 10, 11], "color": "Sand / Charcoal", "image": "ridge-walk.webp" },
+  { "id": "club-premium", "brand": "Northcourt", "name": "Club Premium", "category": "Court", "price": 2799, "mrp": 3999, "sizes": [6, 7, 8, 9, 10], "color": "Espresso / Cream", "image": "club-premium.webp" },
+  { "id": "tempo-knit", "brand": "Formline", "name": "Tempo Knit", "category": "Running", "price": 1499, "mrp": 2499, "sizes": [5, 6, 7, 8, 10, 11], "color": "White / Aqua", "image": "tempo-knit.webp" }
+]
