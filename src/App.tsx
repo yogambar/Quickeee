@@ -1,9 +1,12 @@
 import { Package, ShoppingBag } from 'lucide-react'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import './components/components.css'
-import { Link } from 'react-router-dom'
+import './components/shopping.css'
+import { useShop } from './hooks/useShop'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 const Catalog = lazy(() => import('./pages/Catalog'))
+const Bag = lazy(() => import('./pages/Bag'))
 
 function CatalogSkeleton() {
   return (
@@ -16,7 +19,19 @@ function CatalogSkeleton() {
 }
 
 export default function App() {
-  const [count, setCount] = useState(0)
+  const { count, dispatch } = useShop()
+  const { pathname } = useLocation()
+  const main = useRef<HTMLElement>(null)
+  const previousPath = useRef(pathname)
+
+  useEffect(() => {
+    document.title = pathname === '/' ? 'SOLE DISTRICT | Sneaker Store' : 'Your Bag | SOLE DISTRICT'
+    if (previousPath.current !== pathname) {
+      window.scrollTo(0, 0)
+      main.current?.focus({ preventScroll: true })
+      previousPath.current = pathname
+    }
+  }, [pathname])
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -27,12 +42,16 @@ export default function App() {
             <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" width="32" height="32" />
             SOLE<span>DISTRICT</span>
           </Link>
-          <Link to="/" className="bag-link"><ShoppingBag size={20} /> Bag <span>{count}</span></Link>
+          <Link to="/bag" className="bag-link" aria-label={`Shopping bag, ${count} items`}><ShoppingBag size={20} /> Bag <span>{count}</span></Link>
         </div>
       </header>
-      <main id="main">
+      <main id="main" ref={main} tabIndex={-1}>
         <Suspense fallback={<CatalogSkeleton />}>
-          <Catalog add={() => setCount((value) => value + 1)} />
+          <Routes>
+            <Route index element={<Catalog add={(productId, size) => dispatch({ type: 'cart/add', productId, size })} />} />
+            <Route path="bag" element={<Bag />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </Suspense>
       </main>
       <footer className="site-footer"><div className="site-width footer-inner"><strong>SOLE DISTRICT</strong><p>Made with ❤️ by Yogambar Singh</p></div></footer>

@@ -1,0 +1,53 @@
+.page-heading { margin-bottom: 1.25rem; border-bottom: 1px solid var(--color-line); }
+.back-link { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; color: var(--color-muted); font-size: .83rem; font-weight: 750; }
+.back-link:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: .2em; }
+.page-heading-row { display: flex; justify-content: space-between; align-items: end; gap: .6rem; padding: .3rem 0 .8rem; }
+.page-heading-row > p { font-size: .86rem; font-weight: 700; flex-shrink: 0; }
+.shopping-columns { display: grid; gap: 1rem; align-items: start; }
+.shopping-columns > * { min-width: 0; }
+.shopping-aside { display: grid; gap: .75rem; }
+.delivery-note { background: #e9edde; border: 1px solid #dce4cf; display: flex; gap: .6rem; align-items: center; min-height: 50px; padding: .65rem .8rem; font-size: .83rem; }
+.delivery-note svg { flex-shrink: 0; }
+.bag-items { display: grid; gap: .65rem; padding-top: .65rem; }
+.bag-item { background: #fffefa; border: 1px solid var(--color-line); display: grid; grid-template-columns: minmax(68px, 25%) minmax(0,1fr) auto; gap: .5rem; padding: .55rem; align-items: start; }
+.bag-photo { background: #e8e6df; }
+.bag-photo img { display: block; width: 100%; height: auto; }
+.bag-details { display: grid; gap: .18rem; min-width: 0; }
+.bag-details .eyebrow { font-size: .6rem; letter-spacing: .065em; }
+.bag-details h2 { font-size: clamp(1.02rem,4vw,1.32rem); line-height: 1.07; font-weight: 850; }
+.bag-variant, .bag-unit-price { font-size: .76rem; color: var(--color-muted); }
+.bag-unit-price { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; font-weight: 750; color: var(--color-ink); }
+.bag-unit-price s { color: var(--color-muted); font-weight: 500; }
+.bag-controls { display: flex; flex-wrap: wrap; gap: .15rem .65rem; align-items: center; margin-top: .25rem; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--color-line); font-size: .83rem; font-weight: 800; white-space: nowrap; }
+.stepper button { display: grid; place-items: center; width: 36px; min-height: 42px; }
+.stepper button:disabled { color: #62655a; background: #eeede7; }
+.stepper button:not(:disabled):hover { background: var(--color-lime); }
+.stepper span { min-width: 20px; text-align: center; }
+.bag-line-right { display: grid; justify-items: end; align-self: stretch; align-content: space-between; gap: .45rem; font-size: .78rem; }
+.bag-line-right .icon-button { margin-top: -.25rem; margin-right: -.25rem; }
+.price-summary { background: #fffefa; border: 1px solid var(--color-line); padding: 1rem; }
+.summary-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; margin-bottom: .85rem; }
+.summary-heading h2 { font-family: var(--font-display); text-transform: uppercase; font-weight: 800; font-size: 1.85rem; line-height: 1; }
+.summary-heading > span { color: var(--color-muted); font-size: .79rem; }
+.price-summary dl { display: grid; gap: .55rem; color: #45463f; font-size: .88rem; }
+.price-summary dl div, .price-total { display: flex; justify-content: space-between; gap: .5rem; }
+.price-summary dd { font-weight: 720; text-align: right; white-space: nowrap; }
+.discount-text { color: #356020; }
+.price-total { border-top: 1px solid var(--color-line); padding-top: .7rem; margin-top: .7rem; align-items: baseline; font-size: .91rem; font-weight: 850; }
+.price-total strong { font-size: 1.48rem; white-space: nowrap; }
+.savings { display: flex; gap: .4rem; align-items: center; color: #36531f; background: #e9edde; margin-top: .6rem; padding: .5rem .55rem; font-weight: 750; font-size: .76rem; }
+.savings svg { flex-shrink: 0; }
+@media (min-width: 680px) {
+  .bag-item { grid-template-columns: minmax(90px,24%) minmax(0,1fr) auto; padding: .85rem; gap: .9rem; }
+  .bag-line-right { font-size: .95rem; }
+  .page-heading { margin-bottom: 1.6rem; }
+  .page-heading-row { padding-bottom: 1rem; }
+  .stepper button { width: 42px; }
+}
+@media (min-width: 900px) {
+  .shopping-columns { grid-template-columns: minmax(0,1.8fr) minmax(315px,1fr); gap: 1.35rem; }
+  .shopping-aside { position: sticky; top: 1rem; }
+  .price-summary { padding: 1.15rem; }
+}
+@media (min-width: 1150px) { .shopping-columns { grid-template-columns: minmax(0,1.85fr) minmax(375px,1fr); gap: 2rem; } }

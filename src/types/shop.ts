@@ -11,3 +11,24 @@ export interface Product {
   color: string
   image: string
 }
+
+export interface CartItem {
+  productId: string
+  size: number
+  quantity: number
+}
+
+export interface CartLine extends CartItem {
+  product: Product
+}
+
+export interface Pricing {
+  mrp: number
+  productDiscount: number
+  subtotal: number
+  couponDiscount: number
+  delivery: number
+  amountToFreeDelivery: number
+  savings: number
+  payable: number
+}
